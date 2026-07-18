@@ -1,0 +1,353 @@
+Actually, **Windows is perfectly fine**. You don't need to switch to Linux. You'll **develop locally on Windows** and **deploy to an Ubuntu EC2 instance** on AWS. This is exactly what many backend developers do.
+
+Since I know your background (MERN, Node.js, React, Express, MongoDB), here's the roadmap I'd recommend.
+
+---
+
+# Phase 1: AWS Basics (2 Days)
+
+## Goal
+
+Understand the core AWS services you'll use.
+
+Learn:
+
+* EC2
+* IAM
+* S3
+* VPC (basic)
+* Security Groups
+
+Resources:
+
+* [AWS Skill Builder](https://explore.skillbuilder.aws?utm_source=chatgpt.com)
+* [AWS Educate](https://aws.amazon.com/education/awseducate/?utm_source=chatgpt.com)
+
+No coding yet.
+
+---
+
+# Phase 2: Deploy CampusCart Backend (2–3 Days)
+
+### Step 1
+
+Develop exactly as you do now.
+
+```text
+Windows
+│
+├── React
+├── Express
+├── MongoDB Atlas
+└── Git
+```
+
+Nothing changes.
+
+---
+
+### Step 2
+
+Create an EC2 Ubuntu instance.
+
+You'll learn:
+
+* Launch Instance
+* Security Groups
+* Key Pair
+
+---
+
+### Step 3
+
+Connect from Windows.
+
+Use **Windows Terminal** or **PowerShell**:
+
+```bash
+ssh -i key.pem ubuntu@EC2_PUBLIC_IP
+```
+
+or use **PuTTY** if you prefer a GUI.
+
+---
+
+### Step 4
+
+Clone your project.
+
+```bash
+git clone <repo>
+```
+
+```bash
+cd backend
+```
+
+```bash
+npm install
+```
+
+```bash
+npm start
+```
+
+Now your backend is running on AWS.
+
+---
+
+# Phase 3: Learn Linux While Deploying
+
+You don't need a Linux laptop.
+
+You'll naturally learn these commands on your EC2 server:
+
+```bash
+ls
+pwd
+cd
+mkdir
+rm
+cp
+mv
+cat
+nano
+vim
+sudo
+apt update
+apt install
+```
+
+That's enough for interviews.
+
+---
+
+# Phase 4: PM2
+
+Instead of
+
+```bash
+node server.js
+```
+
+use
+
+```bash
+pm2 start server.js
+```
+
+Benefits
+
+* Auto restart
+* Background process
+* Logs
+
+---
+
+# Phase 5: Nginx
+
+Instead of
+
+```
+http://EC2-IP:5000
+```
+
+users access
+
+```
+http://EC2-IP
+```
+
+Nginx forwards requests to Node.js.
+
+Architecture
+
+```
+Internet
+
+↓
+
+Nginx
+
+↓
+
+Express
+
+↓
+
+MongoDB Atlas
+```
+
+---
+
+# Phase 6: Store Images in S3
+
+Currently
+
+```
+Browser
+
+↓
+
+Backend
+
+↓
+
+Cloudinary
+```
+
+Replace with
+
+```
+Browser
+
+↓
+
+Backend
+
+↓
+
+Amazon S3
+```
+
+You'll learn
+
+* Buckets
+* Upload
+* Permissions
+* SDK
+
+---
+
+# Phase 7: CloudFront
+
+Connect
+
+```
+CloudFront
+
+↓
+
+S3
+```
+
+Benefits
+
+* CDN
+* Faster loading
+* Global caching
+
+---
+
+# Phase 8: HTTPS
+
+Use
+
+* Certbot
+* Let's Encrypt
+
+Now
+
+```
+https://campuscart.xyz
+```
+
+instead of
+
+```
+http://...
+```
+
+---
+
+# Phase 9: Docker (Optional)
+
+Containerize
+
+```
+React
+
+Node
+
+Mongo
+
+↓
+
+Docker
+```
+
+Later
+
+Deploy Docker
+
+on EC2.
+
+---
+
+# Final Architecture
+
+```text
+React (Vercel)
+
+        │
+
+        ▼
+
+Express (EC2)
+
+        │
+
+        ▼
+
+MongoDB Atlas
+
+Images
+
+        │
+
+        ▼
+
+Amazon S3
+
+        │
+
+        ▼
+
+CloudFront
+```
+
+---
+
+# Software to Install on Windows
+
+| Software                           | Purpose         |
+| ---------------------------------- | --------------- |
+| Git                                | Version control |
+| VS Code                            | Development     |
+| Windows Terminal                   | Terminal        |
+| OpenSSH (built into Windows 10/11) | Connect to EC2  |
+| Postman                            | API testing     |
+| Docker Desktop (later)             | Containers      |
+
+---
+
+# A 10-Day Timeline (2 hours/day)
+
+| Day | Learn                     | Apply                                       |
+| --- | ------------------------- | ------------------------------------------- |
+| 1   | AWS basics (EC2, IAM, S3) | Create AWS account, explore console         |
+| 2   | EC2                       | Launch Ubuntu instance and SSH from Windows |
+| 3   | Linux basics              | Clone and run your backend on EC2           |
+| 4   | PM2                       | Run backend as a service                    |
+| 5   | Nginx                     | Configure reverse proxy                     |
+| 6   | S3                        | Move image uploads to S3                    |
+| 7   | CloudFront                | Serve S3 assets through CDN                 |
+| 8   | HTTPS                     | Secure your application with Let's Encrypt  |
+| 9   | Monitoring                | Learn basic EC2 logs and CloudWatch         |
+| 10  | Review                    | Redeploy from scratch without notes         |
+
+## For your profile
+
+I recommend **using CampusCart as your learning project** rather than creating a new demo application. By the end, you'll not only understand AWS services but also have a real deployment story for interviews.
+
+After that, you can move on to Docker and CI/CD (GitHub Actions), which are the next most valuable skills for backend and SDE roles.

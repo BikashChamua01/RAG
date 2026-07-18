@@ -1,0 +1,55 @@
+raw_resume
+%-----------TECHNICAL SKILLS-----------
+\section{Technical Skills}
+
+\begin{itemize}[leftmargin=0.15in, label={}, itemsep=2pt]
+\small{\item{
+
+\textbf{Languages:} C++, Java, JavaScript (ES6+), Python, SQL \\
+
+\textbf{Frontend:} React.js, Redux Toolkit, HTML5, CSS3, TailwindCSS \\
+
+\textbf{Backend:} Node.js, Express.js, REST APIs, JWT Authentication \\
+
+\textbf{Databases \& Tools:} MongoDB, MySQL, Git, Docker, AWS, Postman, Vercel \\
+
+\textbf{ML / Data:} Scikit-learn, XGBoost, CatBoost, Random Forest, OpenCV \\
+
+\textbf{Coursework:} Data Structures \& Algorithms, Database Management Systems, Operating Systems, Object-Oriented Programming, Computer Networks
+
+}}
+\end{itemize}
+
+
+%-----------ACHIEVEMENTS-----------
+\section{Achievements}
+
+\resumeItemListStart
+
+\resumeItem{\textbf{LeetCode:} Solved \textbf{600+} problems \textbar{} Max Rating: \textbf{1833} \textbar{} Top \textbf{6.5\%} globally.}
+
+\resumeItem{\textbf{GATE CS/IT 2024:} Secured \textbf{96.28 percentile} (Top \textbf{3.72\%} among 130,000+ candidates).}
+
+\resumeItemListEnd
+
+
+%-----------LEADERSHIP-----------
+\section{Leadership}
+
+\resumeSubHeadingListStart
+
+\resumeSubheading
+{Chairperson -- SAEINDIA Collegiate Club, Assam Engineering College}
+{Jun 2021 -- Aug 2022}
+{}{}
+
+\resumeItemListStart
+
+\resumeItem{Led club operations and organized \textbf{Constellate 3.0}, a national-level RC car competition under Pyrokinesis 2022.}
+
+\resumeItemListEnd
+
+\resumeSubHeadingListEnd
+
+
+\end{document}
